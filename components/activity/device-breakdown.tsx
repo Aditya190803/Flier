@@ -148,7 +148,9 @@ export function DeviceBreakdownChart({ events }: Props) {
                 color: "var(--color-foreground)",
               }}
               itemStyle={{ color: "var(--color-foreground)", fontWeight: 500 }}
-              formatter={(value: number) => [`${value} unique readers`, "Devices"]}
+              formatter={(value) =>
+                typeof value === "number" ? [`${value} unique readers`, "Devices"] : null
+              }
             />
             <Legend
               verticalAlign="bottom"
