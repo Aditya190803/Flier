@@ -94,7 +94,7 @@ type VitestCompat = typeof vi & {
   hoisted?: <T>(factory: () => T) => T;
   useFakeTimers?: () => VitestUtils;
   useRealTimers?: () => VitestUtils;
-  setSystemTime?: (time: number | string | Date) => VitestUtils;
+  setSystemTime?: typeof vi.setSystemTime;
   advanceTimersByTime?: (ms: number) => VitestUtils;
   resetModules?: () => VitestUtils;
 };
@@ -161,8 +161,10 @@ viCompat.useFakeTimers ??= () => {
   globalThis.Date = MockDate as DateConstructor;
   return viCompat as VitestUtils;
 };
-viCompat.setSystemTime ??= (time: number | string | Date) => {
-  mockedNow = new RealDate(time).getTime();
+viCompat.setSystemTime ??= (time) => {
+  const dateInput =
+    typeof time === "object" && "epochMilliseconds" in time ? time.epochMilliseconds : time;
+  mockedNow = new RealDate(dateInput).getTime();
   viCompat.useFakeTimers?.();
   return viCompat as VitestUtils;
 };
